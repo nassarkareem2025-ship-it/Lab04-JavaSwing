@@ -1,6 +1,5 @@
 import javax.swing.*;
 import java.awt.*;
-import java.util.ArrayList;
 
 public class FortuneTellerFrame extends JFrame {
 
@@ -28,11 +27,19 @@ public class FortuneTellerFrame extends JFrame {
         setVisible(true);
         setLayout(new BorderLayout());
 
+
+        ImageIcon rawIcon = new ImageIcon("fortune_teller.png");
+        Image scaledImage = rawIcon.getImage().getScaledInstance(150, 150, Image.SCALE_SMOOTH);
+        ImageIcon icon = new ImageIcon(scaledImage);
+
+
         // --- TOP PANEL ---
         JPanel topPanel = new JPanel();
-        JLabel titleLabel = new JLabel("Fortune Teller");
-        topPanel.add(titleLabel);
+        JLabel titleLabel = new JLabel("Fortune Teller", icon, JLabel.CENTER);        topPanel.add(titleLabel);
         add(topPanel, BorderLayout.NORTH);
+
+        titleLabel.setVerticalTextPosition(JLabel.BOTTOM);
+        titleLabel.setHorizontalTextPosition(JLabel.CENTER);
 
         // --- MIDDLE PANEL ---
         JPanel middlePanel = new JPanel();
@@ -48,6 +55,7 @@ public class FortuneTellerFrame extends JFrame {
         bottomPanel.add(readButton);
         bottomPanel.add(quitButton);
         add(bottomPanel, BorderLayout.SOUTH);
+
 
         //Fortune button
         readButton.addActionListener(e -> {
